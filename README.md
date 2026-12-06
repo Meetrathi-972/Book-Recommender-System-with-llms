@@ -1,49 +1,28 @@
+# Semantic Book Recommender
 
-# 📚 **Semantic Book Recommender with LLMs**
+Describe the kind of book you want in natural language. The Gradio app retrieves descriptions with MiniLM embeddings and Chroma, then optionally filters by category or ranks results by an emotion score.
 
-I built this project to create a **semantic book recommender** that uses Large Language Models (LLMs) to suggest books based on natural language queries. The goal is to let users describe the type of book they want (like *"a thrilling adventure with unexpected twists"*) and get relevant, emotion-based recommendations.
+## Run locally
 
----
+Use Python 3.11 or 3.12.
 
-## 🚀 **Project Overview**
+```sh
+python -m pip install -r requirements.txt
+python gradio-dashboard.py
+```
 
-This project has five key components:
+Open the local link printed by Gradio. Try "a mystery about an isolated scientist" with category and tone set to All. The first nonempty search downloads the pretrained embedding model and builds an in-memory index. No API key is required.
 
-### 1. 🧹 **Text Data Cleaning**
-Cleaned and pre-processed the book descriptions to ensure high-quality input for embeddings.
+Category filtering applies to the semantic shortlist. Choosing a tone sorts that shortlist by the matching description score before the app returns up to 16 books. With tone set to All, the app keeps the similarity order.
 
-### 2. 🧠 **Vector Search with a Vector Database**
-Built a vector database with **semantic search** to retrieve the most similar books based on user queries.
+## Repository layout
 
-### 3. 📚 **Zero-Shot Text Classification**
-Used **zero-shot classification with LLMs** to categorize books as *"fiction"* or *"non-fiction"*, allowing for filtered results.
+| File | Purpose |
+| --- | --- |
+| [gradio-dashboard.py](gradio-dashboard.py) | Web UI, embeddings, and Chroma retrieval |
+| [ranking.py](ranking.py) | ISBN deduplication, category filtering, and optional tone ranking |
+| [vector-search.ipynb](vector-search.ipynb) | Vector search experiment |
+| [sentiment analysis.ipynb](sentiment%20analysis.ipynb) | Emotion scoring experiment |
+| books_with_emotions.csv and tagged_description.txt | Prepared catalog and descriptions keyed by ISBN-13 |
 
-### 4. 🎭 **Sentiment Analysis and Emotion Extraction**
-Extracted emotional tones (like *joy*, *sadness*, *fear*, etc.) from book descriptions, giving users the option to refine results by the mood of the book.
-
-### 5. 🌐 **Gradio Web Application**
-Developed an interactive interface with **Gradio** where users can enter book descriptions and receive personalized recommendations.
-
----
-
-## 🛠️ **Tech Stack & Dependencies**
-
-Built with **Python 3.11**, the project leverages the following libraries:
-
-- `kagglehub` – For dataset retrieval  
-- `pandas` – For data manipulation  
-- `matplotlib` & `seaborn` – For visualizations  
-- `python-dotenv` – For managing environment variables  
-- `langchain-community` – For LLM pipelines  
-- `langchain-chroma` – For semantic search  
-- `transformers` – For embeddings and sentiment analysis  
-- `gradio` – For building the web interface  
-
----
-
-## 📥 **Dataset Information**
-The book data is sourced from **Kaggle**. The dataset includes book descriptions, author information, and emotional scores, providing a rich foundation for recommendations.
-
---- 
-
-Feel free to explore the code, try it out, and adjust the recommendations to your liking.
+The catalog comes from a Kaggle book dataset. The included notebooks document its processing and classification. Tone scores describe the text in the dataset.
